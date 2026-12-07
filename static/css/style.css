@@ -344,6 +344,10 @@ body.no-shell .content {
   align-items: start;
 }
 
+.chart-card-largo {
+  grid-column: span 2;
+}
+
 .kpi-card {
   display: flex;
   flex-direction: column;
