@@ -377,11 +377,6 @@
     document.getElementById("modal-pagamentos").textContent = moeda(r.total_pagamentos);
     document.getElementById("modal-diferenca-pagamentos").textContent = moeda(r.diferenca);
 
-    const diferencaProdutosEl = document.getElementById("modal-diferenca-produtos");
-    diferencaProdutosEl.classList.toggle("caixa-valor-negativo", Math.abs(r.diferenca_produtos) >= 0.01);
-    const diferencaPagamentosEl = document.getElementById("modal-diferenca-pagamentos");
-    diferencaPagamentosEl.classList.toggle("caixa-valor-negativo", Math.abs(r.diferenca) >= 0.01);
-
     document.getElementById("modal-conciliacao").classList.remove("hidden");
   }
 
