@@ -232,7 +232,7 @@
     document.getElementById("caixa-desconto").classList.toggle("caixa-alerta", produtosDivergem);
     document.getElementById("caixa-produtos-liquido").classList.toggle("caixa-alerta", produtosDivergem);
     document.getElementById("caixa-valor-pedidos").classList.toggle("caixa-alerta", produtosDivergem || pagamentosDivergem);
-    document.getElementById("caixa-pagamentos").classList.toggle("caixa-alerta", pagamentosDivergem);
+    document.getElementById("caixa-pagamentos").classList.toggle("caixa-alerta", produtosDivergem || pagamentosDivergem);
 
     const divergentes = data.pedidos_divergentes_produtos;
     const blocoDivergencia = document.getElementById("bloco-divergencia-produtos");
