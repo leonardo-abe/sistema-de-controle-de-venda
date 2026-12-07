@@ -1,5 +1,5 @@
-from dataclasses import dataclass
-from datetime import date
+from dataclasses import dataclass, replace
+from datetime import date, timedelta
 
 from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
@@ -204,6 +204,15 @@ class ServiceDashboard:
         return divergentes[:LIMITE_AUDITORIA]
 
     def vendas_por_dia(self, f: FiltrosDashboard) -> list[SeriePontoSchema]:
+        # este grafico sempre mostra o mes inteiro da referencia filtrada,
+        # independente do recorte de dias escolhido no filtro de periodo.
+        referencia = f.data_inicio or f.data_fim
+        if referencia is not None:
+            inicio_mes = referencia.replace(day=1)
+            proximo_mes = (inicio_mes.replace(day=28) + timedelta(days=4)).replace(day=1)
+            fim_mes = proximo_mes - timedelta(days=1)
+            f = replace(f, data_inicio=inicio_mes, data_fim=fim_mes)
+
         stmt = select(Pedido.data, func.coalesce(func.sum(Pedido.valor_liquido), 0.0)).group_by(Pedido.data).order_by(Pedido.data)
         stmt = self._aplicar_filtros_pedido(stmt, f)
         rows = self.session.execute(stmt).all()

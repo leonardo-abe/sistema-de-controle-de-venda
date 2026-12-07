@@ -341,8 +341,7 @@
   function periodoMesVigente() {
     const hoje = new Date();
     const inicio = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
-    const fim = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
-    return { data_inicio: formatarData(inicio), data_fim: formatarData(fim) };
+    return { data_inicio: formatarData(inicio), data_fim: formatarData(hoje) };
   }
 
   function aplicarPeriodoPadrao() {
