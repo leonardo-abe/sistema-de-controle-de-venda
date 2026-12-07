@@ -435,7 +435,7 @@ body.no-shell .content {
   flex: 1 1 200px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -444,6 +444,29 @@ body.no-shell .content {
 
 .caixa-resumo-full {
   flex-basis: 100%;
+}
+
+.caixa-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.caixa-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.caixa-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .caixa-label {

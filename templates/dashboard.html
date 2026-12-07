@@ -40,50 +40,100 @@
   <p class="chart-title">Resumo de pedidos, produtos e pagamentos</p>
   <div class="linha-resumo">
     <div class="caixa-resumo" id="caixa-valor-pedidos">
-      <span class="caixa-label">Valor total dos pedidos</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Valor total dos pedidos</span>
+        <span class="caixa-icon" style="background: var(--series-2);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-valor-pedidos">-</span>
     </div>
     <div class="caixa-resumo">
-      <span class="caixa-label">Quantidade de pedidos</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Quantidade de pedidos</span>
+        <span class="caixa-icon" style="background: var(--series-1);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-qtd-pedidos">-</span>
     </div>
     <div class="caixa-resumo">
-      <span class="caixa-label">Quantidade itens vendidos</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Quantidade itens vendidos</span>
+        <span class="caixa-icon" style="background: var(--series-3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-qtd-itens">-</span>
     </div>
   </div>
   <div class="linha-resumo">
     <div class="caixa-resumo" id="caixa-produtos-bruto">
-      <span class="caixa-label">Total produtos (bruto)</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Total produtos (bruto)</span>
+        <span class="caixa-icon" style="background: var(--series-7);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-produtos-bruto">-</span>
     </div>
     <div class="caixa-resumo" id="caixa-desconto">
-      <span class="caixa-label">Desconto concedido</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Desconto concedido</span>
+        <span class="caixa-icon" style="background: var(--critical);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41L13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor caixa-valor-negativo" id="resumo-desconto">-</span>
     </div>
     <div class="caixa-resumo">
-      <span class="caixa-label">Custo total</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Custo total</span>
+        <span class="caixa-icon" style="background: var(--series-8);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-custo">-</span>
     </div>
     <div class="caixa-resumo">
-      <span class="caixa-label">Margem bruta</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Margem bruta</span>
+        <span class="caixa-icon" style="background: var(--series-6);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-margem">-</span>
       <span class="caixa-subvalor" id="resumo-margem-percentual"></span>
     </div>
   </div>
   <div class="linha-resumo">
     <div class="caixa-resumo" id="caixa-produtos-liquido">
-      <span class="caixa-label">Total produtos liquido</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Total produtos liquido</span>
+        <span class="caixa-icon" style="background: var(--series-2);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-produtos-liquido">-</span>
     </div>
     <div class="caixa-resumo">
-      <span class="caixa-label">Ticket medio</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Ticket medio</span>
+        <span class="caixa-icon" style="background: var(--series-5);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-ticket">-</span>
     </div>
   </div>
   <div class="linha-resumo">
     <div class="caixa-resumo caixa-resumo-full" id="caixa-pagamentos">
-      <span class="caixa-label">Total pagamentos</span>
+      <div class="caixa-top">
+        <span class="caixa-label">Total pagamentos</span>
+        <span class="caixa-icon" style="background: var(--series-3);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </span>
+      </div>
       <span class="caixa-valor" id="resumo-pagamentos">-</span>
     </div>
   </div>
