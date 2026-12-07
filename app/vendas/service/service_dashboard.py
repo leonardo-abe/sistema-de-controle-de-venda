@@ -152,11 +152,18 @@ class ServiceDashboard:
         stmt_pagamentos = self._aplicar_filtros_pagamento(stmt_pagamentos, f)
         total_pagamentos = self.session.execute(stmt_pagamentos).scalar_one()
 
+        # Total liquido calculado do lado dos PRODUTOS (bruto - desconto), para
+        # comparar com o liquido que ja vem pronto no arquivo de pedidos. Uma
+        # diferenca aqui indica item faltando/a mais no arquivo de produtos.
+        total_produtos_liquido = total_produtos - total_desconto
+
         return ResumoImportacaoSchema(
             total_produtos=round(total_produtos, 2),
             total_vendas_bruto=round(total_vendas_bruto, 2),
             total_desconto=round(total_desconto, 2),
             total_vendas_liquido=round(total_vendas_liquido, 2),
+            total_produtos_liquido=round(total_produtos_liquido, 2),
+            diferenca_produtos=round(total_produtos_liquido - total_vendas_liquido, 2),
             total_pagamentos=round(total_pagamentos, 2),
             diferenca=round(total_vendas_liquido - total_pagamentos, 2),
         )

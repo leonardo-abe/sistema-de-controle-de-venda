@@ -414,6 +414,71 @@ body.no-shell .content {
   height: 280px;
 }
 
+.chart-wrap-grande {
+  height: 380px;
+}
+
+/* ---------- Painel de resumo (pedidos / produtos / pagamentos) ---------- */
+
+.linha-resumo {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.linha-resumo:last-of-type {
+  margin-bottom: 0;
+}
+
+.caixa-resumo {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.caixa-resumo-full {
+  flex-basis: 100%;
+}
+
+.caixa-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.caixa-valor {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-navy);
+}
+
+.caixa-valor-negativo {
+  color: var(--critical);
+}
+
+.caixa-subvalor {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.caixa-resumo.caixa-alerta {
+  background: rgba(208, 59, 59, 0.1);
+  border-color: var(--critical);
+}
+
+.caixa-resumo.caixa-alerta .caixa-valor {
+  color: var(--critical);
+}
+
 /* ---------- Forms ---------- */
 
 form.filters {
@@ -611,50 +676,6 @@ th {
 
 .hidden {
   display: none !important;
-}
-
-.resumo-importacao {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.resumo-importacao th,
-.resumo-importacao td {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--gridline);
-  text-align: left;
-  white-space: nowrap;
-}
-
-.resumo-importacao td:last-child {
-  text-align: right;
-  font-weight: 600;
-}
-
-.resumo-importacao tbody tr:nth-child(odd) {
-  background: var(--surface-2);
-}
-
-.resumo-diferenca td {
-  font-weight: 700;
-  border-bottom: none;
-}
-
-.resumo-diferenca.resumo-ok {
-  background: rgba(12, 163, 12, 0.12);
-}
-
-.resumo-diferenca.resumo-ok td:last-child {
-  color: var(--good);
-}
-
-.resumo-diferenca.resumo-alerta {
-  background: rgba(208, 59, 59, 0.12);
-}
-
-.resumo-diferenca.resumo-alerta td:last-child {
-  color: var(--critical);
 }
 
 .legenda-valores {

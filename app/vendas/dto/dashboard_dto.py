@@ -35,6 +35,8 @@ class ResumoImportacaoSchema(BaseModel):
     total_vendas_bruto: float
     total_desconto: float
     total_vendas_liquido: float
+    total_produtos_liquido: float
+    diferenca_produtos: float
     total_pagamentos: float
     diferenca: float
 

@@ -134,22 +134,6 @@
     tbody.innerHTML = linhas.join("");
   }
 
-  function renderTrend(id, atual, anterior, { inverso = false } = {}) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (anterior === null || anterior === undefined || anterior === 0) {
-      el.textContent = "";
-      el.className = "kpi-trend";
-      return;
-    }
-    const delta = ((atual - anterior) / Math.abs(anterior)) * 100;
-    const subiu = delta >= 0;
-    const bom = inverso ? !subiu : subiu;
-    el.className = "kpi-trend " + (bom ? "up" : "down");
-    const seta = subiu ? "▲" : "▼";
-    el.textContent = `${seta} ${Math.abs(delta).toFixed(1)}% vs periodo anterior`;
-  }
-
   function escapeHtml(value) {
     const div = document.createElement("div");
     div.textContent = value == null ? "" : String(value);
@@ -225,29 +209,30 @@
     const resp = await fetch(`/api/dashboard/resumo?${query}`);
     if (!resp.ok) return;
     const data = await resp.json();
-    const anterior = data.kpis_anterior;
-
-    document.getElementById("kpi-pedidos").textContent = numero(data.kpis.total_pedidos);
-    document.getElementById("kpi-valor").textContent = moeda(data.kpis.valor_total_liquido);
-    document.getElementById("kpi-ticket").textContent = moeda(data.kpis.ticket_medio);
-    document.getElementById("kpi-desconto").textContent = moeda(data.kpis.total_desconto);
-    document.getElementById("kpi-itens").textContent = `${numero(data.kpis.total_itens_vendidos)} un.`;
-    document.getElementById("kpi-custo").textContent = moeda(data.kpis.custo_total);
-    document.getElementById("kpi-margem").textContent = moeda(data.kpis.margem_bruta);
-    document.getElementById("kpi-margem-percentual").textContent = `${data.kpis.margem_percentual.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}% de margem`;
 
     const resumo = data.resumo_importacao;
-    document.getElementById("resumo-produtos").textContent = moeda(resumo.total_produtos);
-    document.getElementById("resumo-vendas-bruto").textContent = moeda(resumo.total_vendas_bruto);
+    document.getElementById("resumo-valor-pedidos").textContent = moeda(resumo.total_vendas_liquido);
+    document.getElementById("resumo-qtd-pedidos").textContent = numero(data.kpis.total_pedidos);
+    document.getElementById("resumo-qtd-itens").textContent = `${numero(data.kpis.total_itens_vendidos)} un.`;
+    document.getElementById("resumo-produtos-bruto").textContent = moeda(resumo.total_produtos);
     document.getElementById("resumo-desconto").textContent = `-${moeda(resumo.total_desconto)}`;
-    document.getElementById("resumo-vendas-liquido").textContent = moeda(resumo.total_vendas_liquido);
+    document.getElementById("resumo-custo").textContent = moeda(data.kpis.custo_total);
+    document.getElementById("resumo-margem").textContent = moeda(data.kpis.margem_bruta);
+    document.getElementById("resumo-margem-percentual").textContent = `${data.kpis.margem_percentual.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}% de margem`;
+    document.getElementById("resumo-produtos-liquido").textContent = moeda(resumo.total_produtos_liquido);
+    document.getElementById("resumo-ticket").textContent = moeda(data.kpis.ticket_medio);
     document.getElementById("resumo-pagamentos").textContent = moeda(resumo.total_pagamentos);
-    const linhaDiferenca = document.querySelector(".resumo-diferenca");
-    const celulaDiferenca = document.getElementById("resumo-diferenca");
-    const diferencaOk = Math.abs(resumo.diferenca) < 0.01;
-    celulaDiferenca.textContent = diferencaOk ? moeda(0) : moeda(resumo.diferenca);
-    linhaDiferenca.classList.toggle("resumo-ok", diferencaOk);
-    linhaDiferenca.classList.toggle("resumo-alerta", !diferencaOk);
+
+    // Destaca em vermelho os campos que nao batem: produtos (bruto - desconto)
+    // deveria fechar com o valor do pedido, que por sua vez deveria fechar
+    // com o total pago.
+    const produtosDivergem = Math.abs(resumo.diferenca_produtos) >= 0.01;
+    const pagamentosDivergem = Math.abs(resumo.diferenca) >= 0.01;
+    document.getElementById("caixa-produtos-bruto").classList.toggle("caixa-alerta", produtosDivergem);
+    document.getElementById("caixa-desconto").classList.toggle("caixa-alerta", produtosDivergem);
+    document.getElementById("caixa-produtos-liquido").classList.toggle("caixa-alerta", produtosDivergem);
+    document.getElementById("caixa-valor-pedidos").classList.toggle("caixa-alerta", produtosDivergem || pagamentosDivergem);
+    document.getElementById("caixa-pagamentos").classList.toggle("caixa-alerta", pagamentosDivergem);
 
     const divergentes = data.pedidos_divergentes_produtos;
     const blocoDivergencia = document.getElementById("bloco-divergencia-produtos");
@@ -265,14 +250,6 @@
       </tr>`
       )
       .join("");
-
-    renderTrend("kpi-pedidos-trend", data.kpis.total_pedidos, anterior && anterior.total_pedidos);
-    renderTrend("kpi-valor-trend", data.kpis.valor_total_liquido, anterior && anterior.valor_total_liquido);
-    renderTrend("kpi-ticket-trend", data.kpis.ticket_medio, anterior && anterior.ticket_medio);
-    renderTrend("kpi-desconto-trend", data.kpis.total_desconto, anterior && anterior.total_desconto, { inverso: true });
-    renderTrend("kpi-itens-trend", data.kpis.total_itens_vendidos, anterior && anterior.total_itens_vendidos);
-    renderTrend("kpi-custo-trend", data.kpis.custo_total, anterior && anterior.custo_total, { inverso: true });
-    renderTrend("kpi-margem-trend", data.kpis.margem_bruta, anterior && anterior.margem_bruta);
 
     renderLine(
       "chart-vendas-dia",
