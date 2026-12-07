@@ -259,8 +259,8 @@
     // de calculo e nao precisam virar alerta visual - ficam visiveis no
     // modal de detalhes do total de pagamentos.
     const LIMITE_DIVERGENCIA = 0.1;
-    const produtosDivergem = Math.abs(resumo.diferenca_produtos) >= LIMITE_DIVERGENCIA;
-    const pagamentosDivergem = Math.abs(resumo.diferenca) >= LIMITE_DIVERGENCIA;
+    const produtosDivergem = Math.abs(resumo.diferenca_produtos) > LIMITE_DIVERGENCIA;
+    const pagamentosDivergem = Math.abs(resumo.diferenca) > LIMITE_DIVERGENCIA;
     document.getElementById("caixa-produtos-bruto").classList.toggle("caixa-alerta", produtosDivergem);
     document.getElementById("caixa-desconto").classList.toggle("caixa-alerta", produtosDivergem);
     document.getElementById("caixa-produtos-liquido").classList.toggle("caixa-alerta", produtosDivergem);
