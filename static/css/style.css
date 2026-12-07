@@ -536,6 +536,7 @@ body.no-shell .content {
 }
 
 .link-detalhes:hover {
+  background: none;
   color: var(--brand-navy);
 }
 
