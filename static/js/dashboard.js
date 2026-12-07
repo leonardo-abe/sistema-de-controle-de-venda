@@ -26,6 +26,7 @@
   const numero = (valor) => new Intl.NumberFormat("pt-BR").format(valor || 0);
 
   const charts = {};
+  let resumoAtual = null;
 
   const TRUNCATE_LEN = 22;
   function truncar(texto) {
@@ -134,6 +135,22 @@
     tbody.innerHTML = linhas.join("");
   }
 
+  function renderTrend(id, atual, anterior, { inverso = false } = {}) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (anterior === null || anterior === undefined || anterior === 0) {
+      el.textContent = "";
+      el.className = "caixa-trend";
+      return;
+    }
+    const delta = ((atual - anterior) / Math.abs(anterior)) * 100;
+    const subiu = delta >= 0;
+    const bom = inverso ? !subiu : subiu;
+    el.className = "caixa-trend " + (bom ? "up" : "down");
+    const seta = subiu ? "▲" : "▼";
+    el.textContent = `${seta} ${Math.abs(delta).toFixed(1)}% vs periodo anterior`;
+  }
+
   function escapeHtml(value) {
     const div = document.createElement("div");
     div.textContent = value == null ? "" : String(value);
@@ -223,16 +240,34 @@
     document.getElementById("resumo-ticket").textContent = moeda(data.kpis.ticket_medio);
     document.getElementById("resumo-pagamentos").textContent = moeda(resumo.total_pagamentos);
 
+    const resumoAnterior = data.resumo_anterior;
+    const kpisAnterior = data.kpis_anterior;
+    renderTrend("resumo-valor-pedidos-trend", resumo.total_vendas_liquido, resumoAnterior && resumoAnterior.total_vendas_liquido);
+    renderTrend("resumo-qtd-pedidos-trend", data.kpis.total_pedidos, kpisAnterior && kpisAnterior.total_pedidos);
+    renderTrend("resumo-qtd-itens-trend", data.kpis.total_itens_vendidos, kpisAnterior && kpisAnterior.total_itens_vendidos);
+    renderTrend("resumo-produtos-bruto-trend", resumo.total_produtos, resumoAnterior && resumoAnterior.total_produtos);
+    renderTrend("resumo-desconto-trend", resumo.total_desconto, resumoAnterior && resumoAnterior.total_desconto, { inverso: true });
+    renderTrend("resumo-custo-trend", data.kpis.custo_total, kpisAnterior && kpisAnterior.custo_total, { inverso: true });
+    renderTrend("resumo-margem-trend", data.kpis.margem_bruta, kpisAnterior && kpisAnterior.margem_bruta);
+    renderTrend("resumo-produtos-liquido-trend", resumo.total_produtos_liquido, resumoAnterior && resumoAnterior.total_produtos_liquido);
+    renderTrend("resumo-ticket-trend", data.kpis.ticket_medio, kpisAnterior && kpisAnterior.ticket_medio);
+    renderTrend("resumo-pagamentos-trend", resumo.total_pagamentos, resumoAnterior && resumoAnterior.total_pagamentos);
+
     // Destaca em vermelho os campos que nao batem: produtos (bruto - desconto)
     // deveria fechar com o valor do pedido, que por sua vez deveria fechar
-    // com o total pago.
-    const produtosDivergem = Math.abs(resumo.diferenca_produtos) >= 0.01;
-    const pagamentosDivergem = Math.abs(resumo.diferenca) >= 0.01;
+    // com o total pago. Diferencas de ate 10 centavos sao so arredondamento
+    // de calculo e nao precisam virar alerta visual - ficam visiveis no
+    // modal de detalhes do total de pagamentos.
+    const LIMITE_DIVERGENCIA = 0.1;
+    const produtosDivergem = Math.abs(resumo.diferenca_produtos) >= LIMITE_DIVERGENCIA;
+    const pagamentosDivergem = Math.abs(resumo.diferenca) >= LIMITE_DIVERGENCIA;
     document.getElementById("caixa-produtos-bruto").classList.toggle("caixa-alerta", produtosDivergem);
     document.getElementById("caixa-desconto").classList.toggle("caixa-alerta", produtosDivergem);
     document.getElementById("caixa-produtos-liquido").classList.toggle("caixa-alerta", produtosDivergem);
     document.getElementById("caixa-valor-pedidos").classList.toggle("caixa-alerta", produtosDivergem || pagamentosDivergem);
     document.getElementById("caixa-pagamentos").classList.toggle("caixa-alerta", produtosDivergem || pagamentosDivergem);
+
+    resumoAtual = resumo;
 
     const divergentes = data.pedidos_divergentes_produtos;
     const blocoDivergencia = document.getElementById("bloco-divergencia-produtos");
@@ -330,6 +365,35 @@
 
     renderTabelaAuditoria(data.auditoria_pedidos);
   }
+
+  function abrirModalConciliacao() {
+    if (!resumoAtual) return;
+    const r = resumoAtual;
+    document.getElementById("modal-produtos-bruto").textContent = moeda(r.total_produtos);
+    document.getElementById("modal-desconto").textContent = `-${moeda(r.total_desconto)}`;
+    document.getElementById("modal-produtos-liquido").textContent = moeda(r.total_produtos_liquido);
+    document.getElementById("modal-valor-pedidos").textContent = moeda(r.total_vendas_liquido);
+    document.getElementById("modal-diferenca-produtos").textContent = moeda(r.diferenca_produtos);
+    document.getElementById("modal-pagamentos").textContent = moeda(r.total_pagamentos);
+    document.getElementById("modal-diferenca-pagamentos").textContent = moeda(r.diferenca);
+
+    const diferencaProdutosEl = document.getElementById("modal-diferenca-produtos");
+    diferencaProdutosEl.classList.toggle("caixa-valor-negativo", Math.abs(r.diferenca_produtos) >= 0.01);
+    const diferencaPagamentosEl = document.getElementById("modal-diferenca-pagamentos");
+    diferencaPagamentosEl.classList.toggle("caixa-valor-negativo", Math.abs(r.diferenca) >= 0.01);
+
+    document.getElementById("modal-conciliacao").classList.remove("hidden");
+  }
+
+  function fecharModalConciliacao() {
+    document.getElementById("modal-conciliacao").classList.add("hidden");
+  }
+
+  document.getElementById("btn-detalhes-pagamentos").addEventListener("click", abrirModalConciliacao);
+  document.getElementById("modal-conciliacao-fechar").addEventListener("click", fecharModalConciliacao);
+  document.getElementById("modal-conciliacao").addEventListener("click", (event) => {
+    if (event.target.id === "modal-conciliacao") fecharModalConciliacao();
+  });
 
   function formatarData(data) {
     const ano = data.getFullYear();

@@ -497,6 +497,22 @@ body.no-shell .content {
   color: var(--text-muted);
 }
 
+.caixa-trend {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.caixa-trend.up {
+  color: var(--good);
+}
+
+.caixa-trend.down {
+  color: var(--critical);
+}
+
 .caixa-resumo.caixa-alerta {
   background: rgba(208, 59, 59, 0.1);
   border-color: var(--critical);
@@ -504,6 +520,21 @@ body.no-shell .content {
 
 .caixa-resumo.caixa-alerta .caixa-valor {
   color: var(--critical);
+}
+
+.link-detalhes {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-primary, var(--series-3));
+  cursor: pointer;
+}
+
+.link-detalhes:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Forms ---------- */
@@ -767,6 +798,26 @@ th {
 .modal-box {
   width: 100%;
   max-width: 360px;
+}
+
+.modal-box-largo {
+  max-width: 480px;
+}
+
+.tabela-conciliacao {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabela-conciliacao td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela-conciliacao tr:last-child td {
+  border-bottom: none;
 }
 
 /* ---------- Login ---------- */

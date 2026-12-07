@@ -47,6 +47,7 @@
         </span>
       </div>
       <span class="caixa-valor" id="resumo-valor-pedidos">-</span>
+      <span class="caixa-trend" id="resumo-valor-pedidos-trend"></span>
     </div>
     <div class="caixa-resumo">
       <div class="caixa-top">
@@ -56,10 +57,12 @@
         </span>
       </div>
       <span class="caixa-valor" id="resumo-qtd-pedidos">-</span>
+      <span class="caixa-trend" id="resumo-qtd-pedidos-trend"></span>
     </div>
     <div class="caixa-resumo">
       <span class="caixa-label">Quantidade itens vendidos</span>
       <span class="caixa-valor" id="resumo-qtd-itens">-</span>
+      <span class="caixa-trend" id="resumo-qtd-itens-trend"></span>
     </div>
   </div>
   <div class="linha-resumo">
@@ -71,6 +74,7 @@
         </span>
       </div>
       <span class="caixa-valor" id="resumo-produtos-bruto">-</span>
+      <span class="caixa-trend" id="resumo-produtos-bruto-trend"></span>
     </div>
     <div class="caixa-resumo" id="caixa-desconto">
       <div class="caixa-top">
@@ -80,6 +84,7 @@
         </span>
       </div>
       <span class="caixa-valor caixa-valor-negativo" id="resumo-desconto">-</span>
+      <span class="caixa-trend" id="resumo-desconto-trend"></span>
     </div>
     <div class="caixa-resumo">
       <div class="caixa-top">
@@ -89,6 +94,7 @@
         </span>
       </div>
       <span class="caixa-valor" id="resumo-custo">-</span>
+      <span class="caixa-trend" id="resumo-custo-trend"></span>
     </div>
     <div class="caixa-resumo">
       <div class="caixa-top">
@@ -99,6 +105,7 @@
       </div>
       <span class="caixa-valor" id="resumo-margem">-</span>
       <span class="caixa-subvalor" id="resumo-margem-percentual"></span>
+      <span class="caixa-trend" id="resumo-margem-trend"></span>
     </div>
   </div>
   <div class="linha-resumo">
@@ -110,10 +117,12 @@
         </span>
       </div>
       <span class="caixa-valor" id="resumo-produtos-liquido">-</span>
+      <span class="caixa-trend" id="resumo-produtos-liquido-trend"></span>
     </div>
     <div class="caixa-resumo">
       <span class="caixa-label">Ticket medio</span>
       <span class="caixa-valor" id="resumo-ticket">-</span>
+      <span class="caixa-trend" id="resumo-ticket-trend"></span>
     </div>
   </div>
   <div class="linha-resumo">
@@ -125,6 +134,53 @@
         </span>
       </div>
       <span class="caixa-valor" id="resumo-pagamentos">-</span>
+      <span class="caixa-trend" id="resumo-pagamentos-trend"></span>
+      <button type="button" class="link-detalhes" id="btn-detalhes-pagamentos">+ detalhes</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal-conciliacao">
+    <div class="modal-box card modal-box-largo">
+      <h3 style="margin: 0 0 4px;">Conciliacao de pedidos, produtos e pagamentos</h3>
+      <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 13px;">
+        Mostra a diferenca entre os 3 arquivos mesmo quando ela e pequena (menos de 10 centavos), para voce ter
+        ciencia sem precisar que a caixa fique destacada em vermelho.
+      </p>
+      <table class="tabela-conciliacao">
+        <tbody>
+          <tr>
+            <td>Total produtos (bruto)</td>
+            <td style="text-align:right;" id="modal-produtos-bruto">-</td>
+          </tr>
+          <tr>
+            <td>Desconto concedido</td>
+            <td style="text-align:right;" id="modal-desconto">-</td>
+          </tr>
+          <tr style="font-weight:600;">
+            <td>Total produtos liquido (bruto - desconto)</td>
+            <td style="text-align:right;" id="modal-produtos-liquido">-</td>
+          </tr>
+          <tr>
+            <td>Valor total dos pedidos (arquivo de vendas)</td>
+            <td style="text-align:right;" id="modal-valor-pedidos">-</td>
+          </tr>
+          <tr style="font-weight:600;">
+            <td>Diferenca produtos x pedidos</td>
+            <td style="text-align:right;" id="modal-diferenca-produtos">-</td>
+          </tr>
+          <tr>
+            <td>Total pagamentos</td>
+            <td style="text-align:right;" id="modal-pagamentos">-</td>
+          </tr>
+          <tr style="font-weight:600;">
+            <td>Diferenca pedidos x pagamentos</td>
+            <td style="text-align:right;" id="modal-diferenca-pagamentos">-</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+        <button type="button" class="secondary" id="modal-conciliacao-fechar">Fechar</button>
+      </div>
     </div>
   </div>
 
