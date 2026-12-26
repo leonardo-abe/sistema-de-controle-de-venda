@@ -8,6 +8,7 @@ from app.vendas.dto.dashboard_dto import (
     AuditoriaResumoSchema,
     KpiResumoSchema,
     PedidoAuditoriaSchema,
+    PedidoDivergenciaPagamentoSchema,
     PedidoDivergenciaProdutoSchema,
     ResumoImportacaoSchema,
     SerieDuplaSchema,
@@ -207,6 +208,43 @@ class ServiceDashboard:
                         vendedor=pedido.vendedor,
                         total_pedido=round(pedido.total, 2),
                         total_itens=round(total_itens, 2),
+                        diferenca=diferenca,
+                    )
+                )
+        divergentes.sort(key=lambda d: abs(d.diferenca), reverse=True)
+        return divergentes[:LIMITE_AUDITORIA]
+
+    def pedidos_divergentes_pagamentos(self, f: FiltrosDashboard) -> list[PedidoDivergenciaPagamentoSchema]:
+        # Pedidos cujo valor liquido nao bate com a soma dos pagamentos
+        # recebidos para o mesmo pedido - sinal de pagamento faltando/a mais
+        # no arquivo, mesmo que os produtos tenham batido. E o espelho de
+        # pedidos_divergentes_produtos, mas do lado dos pagamentos: sem essa
+        # lista, uma divergencia de total de pagamentos aparecia so como
+        # numero agregado no resumo, sem indicar qual pedido causou.
+        soma_pagamentos = func.coalesce(func.sum(Pagamento.valor), 0.0)
+        subq = (
+            select(Pagamento.loja, Pagamento.pedido, soma_pagamentos.label("soma_pagamentos"))
+            .group_by(Pagamento.loja, Pagamento.pedido)
+            .subquery()
+        )
+        stmt = select(Pedido, func.coalesce(subq.c.soma_pagamentos, 0.0)).outerjoin(
+            subq, (subq.c.loja == Pedido.loja) & (subq.c.pedido == Pedido.pedido)
+        )
+        stmt = self._aplicar_filtros_pedido(stmt, f)
+        rows = self.session.execute(stmt).all()
+
+        divergentes = []
+        for pedido, total_pagamentos in rows:
+            diferenca = round(pedido.valor_liquido - total_pagamentos, 2)
+            if abs(diferenca) > 0.01:
+                divergentes.append(
+                    PedidoDivergenciaPagamentoSchema(
+                        loja=pedido.loja,
+                        pedido=pedido.pedido,
+                        data=pedido.data,
+                        vendedor=pedido.vendedor,
+                        valor_liquido=round(pedido.valor_liquido, 2),
+                        total_pagamentos=round(total_pagamentos, 2),
                         diferenca=diferenca,
                     )
                 )

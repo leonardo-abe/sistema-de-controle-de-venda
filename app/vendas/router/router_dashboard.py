@@ -81,6 +81,7 @@ def api_resumo(
         "resumo_anterior": resumo_anterior,
         "pendencias_nao_resolvidas": service.pendencias_nao_resolvidas(filtros),
         "pedidos_divergentes_produtos": service.pedidos_divergentes_produtos(filtros),
+        "pedidos_divergentes_pagamentos": service.pedidos_divergentes_pagamentos(filtros),
         "vendas_por_dia": service.vendas_por_dia(filtros),
         "vendas_por_vendedor": service.vendas_por_vendedor(filtros),
         "vendas_por_loja": service.vendas_por_loja(filtros),

@@ -304,6 +304,23 @@
       )
       .join("");
 
+    const divergentesPagamentos = data.pedidos_divergentes_pagamentos;
+    const blocoDivergenciaPagamentos = document.getElementById("bloco-divergencia-pagamentos");
+    blocoDivergenciaPagamentos.classList.toggle("hidden", divergentesPagamentos.length === 0);
+    document.getElementById("tabela-divergencia-pagamentos").innerHTML = divergentesPagamentos
+      .map(
+        (p) => `
+      <tr>
+        <td data-label="Pedido"><a class="table-link" href="/pedidos/${p.loja}/${p.pedido}?data=${p.data}">${p.pedido}</a></td>
+        <td data-label="Data">${p.data}</td>
+        <td data-label="Vendedor">${escapeHtml(p.vendedor) || "-"}</td>
+        <td data-label="Valor liquido">${moeda(p.valor_liquido)}</td>
+        <td data-label="Soma pagamentos">${moeda(p.total_pagamentos)}</td>
+        <td data-label="Diferenca" style="color: var(--critical); font-weight: 600;">${moeda(p.diferenca)}</td>
+      </tr>`
+      )
+      .join("");
+
     renderLine(
       "chart-vendas-dia",
       data.vendas_por_dia.map((p) => p.chave),
