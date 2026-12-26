@@ -1,4 +1,5 @@
-from datetime import date, timedelta
+from calendar import monthrange
+from datetime import date
 from typing import Any
 
 from fastapi import APIRouter, Depends, Query, Request
@@ -16,12 +17,23 @@ def dashboard_page(request: Request, current_user: dict[str, Any] = Depends(get_
     return templates.TemplateResponse(request, "dashboard.html", {"current_user": current_user})
 
 
+def _mesmo_dia_mes_anterior(d: date) -> date | None:
+    ano, mes = (d.year - 1, 12) if d.month == 1 else (d.year, d.month - 1)
+    ultimo_dia_mes_anterior = monthrange(ano, mes)[1]
+    if d.day > ultimo_dia_mes_anterior:
+        # Esse dia nao existe no mes anterior (ex: 31/mar nao tem 31/fev) -
+        # nao da pra montar um periodo equivalente para comparar.
+        return None
+    return date(ano, mes, d.day)
+
+
 def _periodo_anterior(data_inicio: date | None, data_fim: date | None) -> tuple[date, date] | None:
     if data_inicio is None or data_fim is None:
         return None
-    duracao = (data_fim - data_inicio).days + 1
-    anterior_fim = data_inicio - timedelta(days=1)
-    anterior_inicio = anterior_fim - timedelta(days=duracao - 1)
+    anterior_inicio = _mesmo_dia_mes_anterior(data_inicio)
+    anterior_fim = _mesmo_dia_mes_anterior(data_fim)
+    if anterior_inicio is None or anterior_fim is None:
+        return None
     return anterior_inicio, anterior_fim
 
 

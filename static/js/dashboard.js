@@ -138,7 +138,15 @@
   function renderTrend(id, atual, anterior, { inverso = false } = {}) {
     const el = document.getElementById(id);
     if (!el) return;
-    if (anterior === null || anterior === undefined || anterior === 0) {
+    if (anterior === null) {
+      // resumo/kpis anterior vieram null: o periodo filtrado nao tem um
+      // equivalente no mes anterior (ex: filtro termina dia 31 e o mes
+      // anterior nao tem dia 31).
+      el.textContent = "Sem periodo equivalente no mes anterior";
+      el.className = "caixa-trend";
+      return;
+    }
+    if (anterior === undefined || anterior === 0) {
       el.textContent = "";
       el.className = "caixa-trend";
       return;
