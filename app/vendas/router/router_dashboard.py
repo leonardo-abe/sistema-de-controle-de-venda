@@ -79,6 +79,7 @@ def api_resumo(
         "kpis_anterior": kpis_anterior,
         "resumo_importacao": service.resumo_importacao(filtros),
         "resumo_anterior": resumo_anterior,
+        "pendencias_nao_resolvidas": service.pendencias_nao_resolvidas(filtros),
         "pedidos_divergentes_produtos": service.pedidos_divergentes_produtos(filtros),
         "vendas_por_dia": service.vendas_por_dia(filtros),
         "vendas_por_vendedor": service.vendas_por_vendedor(filtros),

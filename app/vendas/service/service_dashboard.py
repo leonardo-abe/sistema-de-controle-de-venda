@@ -13,7 +13,7 @@ from app.vendas.dto.dashboard_dto import (
     SerieDuplaSchema,
     SeriePontoSchema,
 )
-from app.vendas.models import ItemVenda, Pagamento, Pedido, Produto
+from app.vendas.models import ItemVenda, Pagamento, Pedido, PedidoPendente, Produto
 from app.vendas.service.auditoria import flag_recuperado
 
 TOP_N = 10
@@ -97,6 +97,16 @@ class ServiceDashboard:
         )
         lojas = self.session.execute(select(Pedido.loja).distinct().order_by(Pedido.loja)).scalars().all()
         return {"vendedores": list(vendedores), "formas_pagamento": list(formas), "lojas": list(lojas)}
+
+    def pendencias_nao_resolvidas(self, f: FiltrosDashboard) -> int:
+        # Pedidos que chegaram com data divergente da ja existente no banco
+        # e ficaram parados esperando um admin decidir qual versao vale (tela
+        # /importar/pendencias). Enquanto nao resolvido, esse movimento nao
+        # entra em nenhum relatorio - o dashboard so avisa que ha pendencia.
+        stmt = select(func.count(PedidoPendente.id)).where(PedidoPendente.resolvido.is_(False))
+        if f.loja is not None:
+            stmt = stmt.where(PedidoPendente.loja == f.loja)
+        return self.session.execute(stmt).scalar_one()
 
     def kpis(self, f: FiltrosDashboard) -> KpiResumoSchema:
         stmt = select(

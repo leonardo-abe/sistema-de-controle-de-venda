@@ -235,6 +235,16 @@
     if (!resp.ok) return;
     const data = await resp.json();
 
+    const alertaPendencias = document.getElementById("alerta-pendencias");
+    if (alertaPendencias) {
+      const qtdPendencias = data.pendencias_nao_resolvidas || 0;
+      alertaPendencias.classList.toggle("hidden", qtdPendencias === 0);
+      document.getElementById("alerta-pendencias-texto").textContent =
+        qtdPendencias === 1
+          ? "1 pedido com data divergente esta aguardando revisao manual."
+          : `${numero(qtdPendencias)} pedidos com data divergente estao aguardando revisao manual.`;
+    }
+
     const resumo = data.resumo_importacao;
     document.getElementById("resumo-valor-pedidos").textContent = moeda(resumo.total_vendas_liquido);
     document.getElementById("resumo-qtd-pedidos").textContent = numero(data.kpis.total_pedidos);

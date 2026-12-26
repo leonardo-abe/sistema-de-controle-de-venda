@@ -522,6 +522,20 @@ body.no-shell .content {
   color: var(--critical);
 }
 
+.alerta-pendencias {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(208, 59, 59, 0.08);
+  border: 1px solid var(--critical);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.alerta-pendencias .caixa-icon {
+  flex-shrink: 0;
+}
+
 .link-detalhes {
   appearance: none;
   align-self: flex-start;
