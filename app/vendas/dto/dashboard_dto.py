@@ -61,6 +61,17 @@ class PedidoDivergenciaPagamentoSchema(BaseModel):
     diferenca: float
 
 
+class PedidoDivergenciaDescontoSchema(BaseModel):
+    loja: int
+    pedido: int
+    data: date
+    vendedor: str | None
+    total: float
+    valor_desconto: float
+    valor_liquido: float
+    diferenca: float
+
+
 class AuditoriaResumoSchema(BaseModel):
     total_pedidos: int
     valor_desconto_total: float

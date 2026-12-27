@@ -8,6 +8,7 @@ from app.vendas.dto.dashboard_dto import (
     AuditoriaResumoSchema,
     KpiResumoSchema,
     PedidoAuditoriaSchema,
+    PedidoDivergenciaDescontoSchema,
     PedidoDivergenciaPagamentoSchema,
     PedidoDivergenciaProdutoSchema,
     ResumoImportacaoSchema,
@@ -245,6 +246,36 @@ class ServiceDashboard:
                         vendedor=pedido.vendedor,
                         valor_liquido=round(pedido.valor_liquido, 2),
                         total_pagamentos=round(total_pagamentos, 2),
+                        diferenca=diferenca,
+                    )
+                )
+        divergentes.sort(key=lambda d: abs(d.diferenca), reverse=True)
+        return divergentes[:LIMITE_AUDITORIA]
+
+    def pedidos_divergentes_desconto(self, f: FiltrosDashboard) -> list[PedidoDivergenciaDescontoSchema]:
+        # Pedidos onde total - valor_desconto nao bate com valor_liquido -
+        # um desconto "escondido" que o arquivo nao registrou em
+        # valor_desconto/perc_desconto. Produtos e pagamentos podem bater
+        # perfeitamente (o pedido como um todo reconcilia), mas o desconto
+        # embutido no liquido some da auditoria de descontos quando fica
+        # abaixo do limiar de 50% e o pedido nao esta marcado "Recuperado".
+        stmt = self._aplicar_filtros_pedido(select(Pedido), f)
+        pedidos = self.session.execute(stmt).scalars().all()
+
+        divergentes = []
+        for pedido in pedidos:
+            esperado = round(pedido.total - pedido.valor_desconto, 2)
+            diferenca = round(esperado - pedido.valor_liquido, 2)
+            if abs(diferenca) > 0.01:
+                divergentes.append(
+                    PedidoDivergenciaDescontoSchema(
+                        loja=pedido.loja,
+                        pedido=pedido.pedido,
+                        data=pedido.data,
+                        vendedor=pedido.vendedor,
+                        total=round(pedido.total, 2),
+                        valor_desconto=round(pedido.valor_desconto, 2),
+                        valor_liquido=round(pedido.valor_liquido, 2),
                         diferenca=diferenca,
                     )
                 )

@@ -231,6 +231,28 @@
       </table>
     </div>
   </div>
+
+  <div class="hidden" id="bloco-divergencia-desconto" style="margin-top: 16px;">
+    <p style="font-size: 13px; color: var(--critical); font-weight: 600; margin-bottom: 8px;">
+      Pedidos onde total - desconto nao bate com o valor liquido (desconto nao registrado no arquivo):
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Pedido</th>
+            <th>Data</th>
+            <th>Vendedor</th>
+            <th>Total</th>
+            <th>Desconto registrado</th>
+            <th>Valor liquido</th>
+            <th>Diferenca</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-divergencia-desconto"></tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
 <div class="card" style="margin-bottom: 24px;">
